@@ -1,57 +1,44 @@
 {% extends 'ecom/admin_base.html' %}
 {% load static %}
+
 {% block content %}
 
+<style>
+    .panel-title {display: inline;font-weight: bold;}
+    .row { margin: 30px; }
+    table { width: 90%; margin: 0 auto; }
+    td, th { padding: 8px 12px; }
+</style>
 
-<head>
-  <style media="screen">
-    .alert {
-      margin-left: 25%;
-      margin-right: 25%;
-      padding: 20px;
-      background-color: #f44336;
-      color: white;
-    }
+<h3 style="text-align:center; margin-top:20px;">Customer Feedback</h3>
 
-    .w3-panel p {
-      padding-top: 10px;
-    }
+{% if feedbacks %}
+    <div class="container">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Feedback</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in feedbacks %}
+                        <tr>
+                            <td>{{ f.name }}</td>
+                            <td>{{ f.feedback }}</td>
+                            <td>{{ f.date }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <p style="text-align:center;">No feedback available.</p>
+{% endif %}
 
-    .closebtn {
-      margin-left: 15px;
-      color: white;
-      font-weight: bold;
-      float: right;
-      font-size: 22px;
-      line-height: 20px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .closebtn:hover {
-      color: black;
-    }
-  </style>
-  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-
-</head>
-<!--
-written By : sumit kumar
-facebook : fb.com/sumit.luv
--->
-
-<br><br><br><br>
-<h2 style="text-align:center; color:blue;">Feedbacks By User</h2>
-<hr>
-{%for f in feedbacks%}
-<div class="alert">
-  <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-  <strong>{{f.date}} ||By : {{f.name}} </strong><br> {{f.feedback}}
-</div>
-{%endfor%}
-<!--
-developed By : sumit kumar
-facebook : fb.com/sumit.luv
-youtube : youtube.com/lazycoders
--->
 {% endblock content %}

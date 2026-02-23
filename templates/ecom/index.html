@@ -2,6 +2,7 @@
 {% load static %}
 {% block content %}
 
+
   <style media="screen">
     body,
 html {
@@ -107,6 +108,7 @@ body {
   height: 60px;
   position: relative;
   overflow: hidden;
+  background-color: #ff6600;
 }
 
 .el-wrapper .box-up {
@@ -184,7 +186,7 @@ body {
 
 .info-inner .p-company {
   font-family: 'Lato', sans-serif;
-  font-size: 15px;
+  font-size: 12px;
   text-transform: uppercase;
   color: #FFE11B;
 }
@@ -275,7 +277,7 @@ body {
 
 .cart .add-to-cart .txt {
   font-size: 12px;
-  color: #fff;
+  color: #ff6600;
   letter-spacing: 0.045em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -307,14 +309,16 @@ body {
 }
   </style>
 
-{%if products%}
-<h3 style="text-align:center; color:yellow;">{{word}}</h3>
-<br>
-<!-- products data starttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt -->
+
+
+  {%if products%}
+  <h3 style="text-align:center; color:yellow;">{{word}}</h3>
+  <br>
+  <!-- products data start -->
   <div class="row">
 
       {% for p in products %}
-      <!-- card1 -->
+      <!-- card -->
       <div class="column">
       <div class="container page-wrapper" style="width: 450px;">
         <div class="page-inner">
@@ -324,12 +328,13 @@ body {
                 <img class="img" src="{% static p.product_image.url %}" alt="product pic" height="300px" width="300px">
                 <div class="img-info">
                   <div class="info-inner">
-                    <span style="background-color:#08050a; color:yellow;"class="p-company">{{p.name}}</span>
+                    <span style="background-color:#08050a; color:yellow;" class="p-company">{{p.name}}</span>
 
                   </div>
                   <div class="a-size">{{p.description}}</div>
                 </div>
               </div>
+              
 
               <div class="box-down">
                 <div class="h-bg">
@@ -337,7 +342,7 @@ body {
                 </div>
 
                 <a class="cart" href="{% url 'add-to-cart' p.id  %}">
-                  <span class="price">₹ {{p.price}}</span>
+                  <span class="price">₱{{p.price}}</span>
                   <span class="add-to-cart">
                     <span class="txt">Add in cart</span>
                   </span>
@@ -348,17 +353,18 @@ body {
         </div>
       </div>
       </div>
-<!-- card1 end -->
+<!-- card end -->
 {% if forloop.counter|divisibleby:"3" %}
     </div>
-
     <div class="row">
-
           <br><br><br><br><br>
 {% endif %}
+
   {% endfor %}
 </div>
-<!-- products data enddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd -->
+<!-- products data end -->
+
+
 {%else%}
 <h3 style="text-align:center; color:yellow;">No Search Found</h3>
 {%endif%}
@@ -372,12 +378,4 @@ body {
 </script>
 <br><br><br>
 <br><br><br><br><br><br><br><br><br><br><br><br>
-
-
-<!--
-developed By : sumit kumar
-facebook : fb.com/sumit.luv
-youtube : youtube.com/lazycoders
--->
-
 {% endblock content %}
